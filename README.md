@@ -3,7 +3,8 @@
 Invoice-to-JSON extraction tool with rule-based validation that flags inconsistent totals.
 **Result: 100% field-level accuracy across 15 invoices / 5 layouts; 3/3 deliberately wrong totals flagged, 0 false alarms.**
 
-https://invoice-extractor-bmoipjy2jgxnzjsnshthcp.streamlit.app
+Live app: https://invoice-extractor-bmoipjy2jgxnzjsnshthcp.streamlit.app
+
 ## Problem
 Accounts-payable teams still key in invoice data by hand. This tool turns messy PDFs, images or pasted text into validated structured data and flags suspicious invoices for human review.
 
@@ -14,11 +15,13 @@ Accounts-payable teams still key in invoice data by hand. This tool turns messy 
 4. **Frontend (Streamlit):** original beside extracted fields, editable fields and line items, live re-validation, CSV export.
 
 ## Run locally
+```
 pip install -r requirements.txt
 export GOOGLE_API_KEY=your_key
 python generate_samples.py
 python evaluate.py
 streamlit run app.py
+```
 
 ## Evaluation
 15 generated invoices, 5 layouts (classic table, colour header, plain text, thermal receipt, bill) and 5 date formats; 3 have deliberately wrong totals.
