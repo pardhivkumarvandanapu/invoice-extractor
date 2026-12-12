@@ -3,8 +3,7 @@
 Invoice-to-JSON extraction tool with rule-based validation that flags inconsistent totals.
 **Result: 100% field-level accuracy across 15 invoices / 5 layouts; 3/3 deliberately wrong totals flagged, 0 false alarms.**
 
-Live app: PASTE_STREAMLIT_LINK_HERE
-
+https://invoice-extractor-bmoipjy2jgxnzjsnshthcp.streamlit.app
 ## Problem
 Accounts-payable teams still key in invoice data by hand. This tool turns messy PDFs, images or pasted text into validated structured data and flags suspicious invoices for human review.
 
