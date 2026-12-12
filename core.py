@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, Field
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TOL = 0.01
 
 
@@ -63,7 +63,7 @@ def extract(data: bytes = None, mime: str = None, text: str = None) -> Invoice:
     resp = client.models.generate_content(
         model=MODEL,
         contents=parts,
-        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
+        config=types.GenerateContentConfig(response_mime_type="application/json"),
     )
     raw = re.sub(r"^```(?:json)?|```$", "", resp.text.strip()).strip()
     return Invoice.model_validate_json(raw)  # Pydantic validation
